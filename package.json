@@ -20,7 +20,7 @@
     "clean": "git checkout -- */dist",
     "lint": "eslint --fix",
     "posttest": "npm run lint",
-    "test": "jest $npm_package_config_actions",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest $npm_package_config_actions",
     "prepare": "for a in $npm_package_config_actions; do (cd $a && echo $PWD && ncc build); done",
     "preversion": "npm run prepare",
     "version": "git add -- */dist",
@@ -53,5 +53,6 @@
   "prettier": {
     "semi": false,
     "trailingComma": "none"
-  }
+  },
+  "type": "module"
 }

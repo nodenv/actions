@@ -1,7 +1,10 @@
-const exec = require("util").promisify(require("child_process").exec)
-const core = require("@actions/core")
+import { promisify } from "node:util"
+import { exec as execCb } from "node:child_process"
+import * as core from "@actions/core"
 
-const setupNodenv = require("../setup-nodenv")
+import setupNodenv from "../setup-nodenv/index.js"
+
+const exec = promisify(execCb)
 
 function run() {
   return setupNodenv
@@ -9,5 +12,7 @@ function run() {
     .then((cmd) => core.setOutput("node-version", cmd.stdout.trim()))
 }
 
-module.exports = run()
-module.exports.catch(core.setFailed)
+const result = run()
+result.catch(core.setFailed)
+
+export default result
