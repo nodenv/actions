@@ -1,9 +1,9 @@
-import { defineConfig, globalIgnores } from 'eslint/config'
-import neostandard from 'neostandard'
+import { defineConfig, globalIgnores } from "eslint/config"
+import neostandard from "neostandard"
 
 export default defineConfig([
-  globalIgnores(['*/dist/']),
+  globalIgnores(["*/dist/"]),
   neostandard({
-    noStyle: true, // compat with prettier
-  }),
+    noStyle: true // compat with prettier
+  })
 ])
