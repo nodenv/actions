@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Bundled third-party code (e.g. @actions/core JSDoc examples)"
+paths = ['''(^|/)dist/index\.js$''']

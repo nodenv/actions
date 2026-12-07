@@ -6,5 +6,5 @@ on:
 permissions: {}
 jobs:
   release:
-    uses: nodenv/actions/.github/workflows/release.yml@main
+    uses: nodenv/actions/.github/workflows/release.yml@3ac1019aaab6733c8edaa038ddf688fada307dde # main
     permissions: { contents: write, id-token: write }
