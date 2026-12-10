@@ -1,0 +1,13 @@
+title = "gitleaks config"
+
+[extend]
+useDefault = true
+
+# targetRules is required: without it, gitleaks skips files matching `paths`
+# entirely, regardless of `condition`.
+[[allowlists]]
+description = "Example token in @actions/core's setSecret docs, bundled into dist"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)dist/index\.js$''']
+regexes = ['''^abc123xyz456$''']
