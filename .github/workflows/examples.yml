@@ -14,7 +14,8 @@ jobs:
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - uses: ./setup-nodenv # in reality would be: nodenv/actions/setup-nodenv@v3
+      # in reality would be: nodenv/actions/setup-nodenv@v3
+      - uses: ./setup-nodenv # zizmor: ignore[self-repository]
       - run: nodenv --version
 
   node-version:
@@ -27,8 +28,9 @@ jobs:
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
+      # in reality would be: nodenv/actions/node-version@v3
       - id: nodenv
-        uses: ./node-version # in reality would be: nodenv/actions/node-version@v3
+        uses: ./node-version # zizmor: ignore[self-repository]
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "${{ steps.nodenv.outputs.node-version }}"
