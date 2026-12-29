@@ -9,7 +9,7 @@ on:
 permissions: {}
 jobs:
   sync:
-    uses: nodenv/.github/.github/workflows/sync-default-branch.yml@01e040ae4850b8e589e1300d71f8af1690000d6a # v7.0.9
+    uses: nodenv/.github/.github/workflows/sync-default-branch.yml@881628f84049e85511951f961aec0c7cc311ac47 # v7.2.0
     permissions: { contents: write }
 
   subtrees:
@@ -54,6 +54,6 @@ jobs:
         with:
           name: ossf-scorecard-results.sarif
           path: ossf-scorecard-results.sarif
-      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: ossf-scorecard-results.sarif
